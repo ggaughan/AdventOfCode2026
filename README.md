@@ -1,4 +1,4 @@
-# Advent of Code 2025
+# Advent of Code 2026
 
 https://adventofcode.com/2026/leaderboard/private/view/204559?view_key=29b4d916
 
