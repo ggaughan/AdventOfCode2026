@@ -1,0 +1,4 @@
+import("os")
+d := os.file_content(path:="input")..r
+a := product(quota(d{ss}{i:=str_int(s:=ss)..i, c:=count(!!d)}, {c}, 3), i)
+print(a)
