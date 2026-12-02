@@ -1,0 +1,21 @@
+import("os")
+import("maths")
+a := {seq:int, ss:str}{[0,"r"],[1,"o"],[2,"y"],[3,"g"],[4,"b"],[5,"v"]}
+da := (a × a{seq1:=seq, ss1:=ss}){ss,ss1, d:=maths.divide(a:=(seq1+5.0)-seq, b:=6.0)..d+1}
+
+ps := os.file_content(path:="input")..r..ss
+m := str_rel(s:="r"+ps)..r  // start at r
+
+ms := {n:int, seq:int}{[0,0]}     // selected, i.e. r to start
+pn := 0
+next := (ms[n=pn] ⋈  m) × (m ▷ ms){ss1:=ss, seq1:=seq} ⋈  da
+td := 0.0
+while not empty(next) begin
+    pick := to_table(next, {-d}, 1)[0]
+    pn := pn + 1
+    ms := ms ∪ dee(n:=pn, seq:=pick.seq1)
+    td := td + pick.d
+    next := (ms[n=pn] ⋈  m) × (m ▷ ms){ss1:=ss, seq1:=seq} ⋈  da
+end
+print(str_rel(r:=(ms[n>0] ⋈  m){seq:=n, ss})..s)
+print(td)
