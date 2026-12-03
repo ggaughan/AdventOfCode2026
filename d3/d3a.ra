@@ -1,0 +1,16 @@
+import("os")
+import("maths")
+s:=os.file_content(path:="input")..r
+
+g := ungroup(s{*, sg:=str_rel(s:=ss)..r[ss="#"]{x:=seq}}, sg){x, y:=seq}
+
+has_square := {px:int, py:int, s:int} begin
+    if given(px,py,s) begin
+        // todo cap? do outside this call...? if worth it
+        if not empty(g[x=px+s and y=py]) and not empty(g[x=px+s and y=py+s]) and not empty(g[x=px and y=py+s]) begin
+            yield
+        end
+    end
+end
+
+print(count((g{px:=x, py:=y} × loop(from:=1, to:=max({a}{[max(g,y)][max(g,x)]})){s:=seq}) ⋈ has_square))
